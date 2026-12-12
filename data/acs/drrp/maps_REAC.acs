@@ -1,0 +1,349 @@
+#import "drrplib.acs"
+#include "zcommon.acs"
+
+bool RBShader = false;
+
+function str getString(int id) {
+    return StrParam(l:StrParam(s:"DRRP_REAC_", i:id));
+}
+
+function str getStringIndex(int id) {
+    return StrParam(s:"DRRP_REAC_", i:id);
+}
+
+function str localizeSound(str sound) {
+    return StrParam(s:sound, l:"DRRP_D_SOUND_SUFFIX");;
+}
+
+Script "onCinematicShadersLoad" (bool forced) {
+    if(GetCVar("drrp_enable_lut_shader")) ScriptCall("ShaderControllerActor", "SetEnabled", 0, "REAC", true);
+    if(GetCVar("drrp_enable_lut_shader") && RBShader) ScriptCall("ShaderControllerActor", "SetEnabled", 0, "RadialBlurShader", true);
+}
+
+Script 666 ENTER {
+    FadeRange(0, 0, 0, 1.0, 0, 0, 0, 0.0, 15.0);
+    SetHudSize(640, 400, 0);
+    SetFont("bigfont");
+    HudMessage(l:"DRRP_B_ID58";HUDMSG_FADEOUT, 0, CR_RED, 320.4, 190.0, 3.5, 1.0);
+    //SetFont("smallfont");
+    //HudMessage(s:"By \cgPROPHESSOR"; HUDMSG_FADEOUT, 0, CR_WHITE, 320.4, 205.0, 3.5, 1.0);
+    ACS_Execute(1000, 0);
+}
+
+int lavacomputercounter = 0;
+int mapcomputercounter = 0;
+int aboutrodscounter = 0;
+
+Script 1 (int id)  { // Computers handler
+    // ActivatorSound("misc/chat2", 255);
+    switch (id) {
+        case 0:
+            Print(s:"Hello.\nWelcome to Mars.");
+            break;
+        case 1:
+            ACS_NamedExecuteWait("window", 0, getString(17));
+            ACS_ExecuteAlways(3000, 0, 3, 4);
+            SpawnSpot("ImpLord", 9, 0, 3);
+            Door_Open(1, 16, 0);
+            break;
+        case 2:
+            if(mapcomputercounter == 0) {
+                ACS_NamedExecuteWait("window", 0, getString(18)); // ( USE IF_VAR( 0 ) ) SHOW_MONOLOG_WITH_SOUND STR=18
+                GiveInventory("MapRevealer", 1); // ( USE IF_VAR( 0 ) ) AUTOMAP
+                mapcomputercounter++;
+                break;
+            }
+            ACS_NamedExecuteWait("window", 0, getString(19)); // ( USE IF_VAR( 1 ) ) SHOW_MONOLOG STR=19
+            break;
+        case 3:
+            if(lavacomputercounter > 1) {
+                ACS_NamedExecuteWait("window", 0, getString(8)); // ( USE IF_VAR( 2 ) ) SHOW_MONOLOG STR=8
+                break;
+            } else if(lavacomputercounter == 0) {
+                ACS_NamedExecuteWait("window", 0, getString(6), DLG_MARTIANS);
+                lavacomputercounter++;
+                break;
+            }
+            ACS_NamedExecuteWait("window", 0, getString(7)); // ( USE IF_VAR( 1 ) ) SHOW_MONOLOG_WITH_SOUND STR=7
+            lavacomputercounter++;
+            break;
+        case 4:
+            if (aboutrodscounter == 0) {
+                aboutrodscounter++;
+                ACS_NamedExecuteWait("window", 0, getString(12));
+                Autosave();
+                ACS_NamedExecuteAlways("StartPortal", 0);
+            } else if (aboutrodscounter == 1) {
+                ACS_NamedExecuteWait("window", 0, getString(14), 4);
+                aboutrodscounter++;
+            } else if (aboutrodscounter == 2) {
+                ScriptCall("NotebookAPI", "AddNotebookEntry", getStringIndex(15)); // Note about Rods
+                ACS_NamedExecuteWait("window", 0, getString(15));
+                aboutrodscounter++;
+            } else if (aboutrodscounter == 3) {
+                ACS_NamedExecuteWait("window", 0, getString(16));
+                aboutrodscounter = 1;
+            }
+            break;
+    }
+    Delay(10);
+}
+
+Script "StartPortal" (void) {
+    AmbientSound(localizeSound("bet/earth"), 200);
+    Delay(45*2);
+    SetLineBlocking(664, OFF);
+    Line_SetBlocking(664, OFF, BLOCKF_PROJECTILES | BLOCKF_HITSCAN);
+    SetLineTexture(664, SIDE_FRONT, TEXTURE_MIDDLE, "");
+    SetLineTexture(664, SIDE_BACK, TEXTURE_MIDDLE, "");
+    Radius_Quake(12, 22, 0, 10, 0);
+    AmbientSound(localizeSound("voice/reacon"), 127);
+    Delay(75);
+    ACS_Execute(667, 0);
+}
+
+Script 2 (void) {
+    print(s:"Script 2");
+    PlaySound(0, "teleport/loop", CHAN_AUTO, 1.0, true, ATTN_NONE);
+}
+
+Script 6 (int sector) { // Unlock and open
+    ActivatorSound(localizeSound("access/grant1"), 255);
+    Door_Open(sector, 128, 0);
+}
+
+int rodsDestroyed = 0;
+
+Script 101 (void) { // On Rod destroy
+    switch (rodsDestroyed++) {
+        case 0:
+            AmbientSound(localizeSound("core/c1"), 127);
+            break;
+        case 1:
+            AmbientSound(localizeSound("core/c2"), 127);
+            break;
+        case 2:
+            AmbientSound(localizeSound("core/c3"), 127);
+            break;
+        case 3:
+            Autosave();
+            AmbientSound(localizeSound("core/c4"), 127);
+            ACS_Terminate(667, 0);
+            Radius_Quake(12, 43, 0, 10, 0);
+            ACS_Execute(1001, 0);
+            Delay(43);
+
+            AmbientSound(localizeSound("voice/hireactemp"), 127);
+            Delay(43*2);
+
+            SpawnSpot("Explosion", 666);
+            SpawnSpot("Explosion", 668);
+            Delay(5);
+
+            SpawnSpot("Explosion", 666);
+            SpawnSpot("Explosion", 668);
+            ActivatorSound(localizeSound("voice/god"), 255);
+            SpawnSpot("Explosion", 666);
+            SpawnSpot("Explosion", 668);
+            Delay(43);
+
+            SpawnSpot("Explosion", 666);
+            SpawnSpot("Explosion", 668);
+            FadeRange(255, 0, 0, 1.0, 0, 0, 0, 0.0, 0.1);
+            Radius_Quake(12, 24, 0, 10, 0);
+            AmbientSound("techno/poweron", 127);
+            FadeRange(255, 0, 0, 1.0, 0, 0, 0, 0.0, 0.1);
+            Radius_Quake(12, 64, 50, 10, 667);
+            FadeRange(255, 255, 255, 1.0, 0, 0, 0, 0.0, 0.1);
+            Thing_Remove(32);
+
+            // Remove 3D floors
+            FloorAndCeiling_RaiseByValue(6, 128, 256); // Ceiling
+            FloorAndCeiling_LowerByValue(7, 128, 256); // Floor
+
+            Radius_Quake(12, 43, 0, 10, 0);
+            SpawnSpot("Explosion", 666);
+            SpawnSpot("Explosion", 668);
+            AmbientSound("techno/poweron", 127);
+            Delay(15);
+
+            Radius_Quake(12, 43, 0, 5, 0);
+            SpawnSpot("Explosion", 666);
+            SpawnSpot("Explosion", 668);
+            FadeRange(255, 0, 0, 1.0, 0, 0, 0, 0.0, 0.1);
+            AmbientSound("monsters/cyberdemon/sigh1", 127); //Activate cut-scene
+            //Ceiling_LowerByValue(667, 128, 128); //Replace with 3D floor
+            Delay(43*2);
+
+            SpawnSpot("Explosion", 666);
+            AmbientSound("monsters/cyberdemon/sigh2", 200);
+            Radius_Quake(12, 43, 5, 10, 0);
+            SpawnSpot("Explosion", 666);
+            SpawnSpot("Explosion", 667);
+            SpawnSpot("Explosion", 668);
+
+            SpawnSpotForced("Cyberdemon", 667, 696, 192);
+            SetThingSpecial(696, 80, 102); // Activate cut-scene on Cyber death
+            //ScriptCall("NotebookAPI", "AddNotebookEntry", getStringIndex(20)); // Note about Cyberdemon // On GZDoom v4.5.0 throws an error :/
+
+            // Disabled reactor texture
+            SetLineTexture(665, LINE_FRONT, TEXTURE_MIDDLE, "DRDC49");
+            SetLineTexture(666, LINE_FRONT, TEXTURE_MIDDLE, "DRDC50");
+            SetLineTexture(667, LINE_FRONT, TEXTURE_MIDDLE, "DRDC49");
+            ACS_Terminate(1001, 0);
+            Delay(43);
+            ActivatorSound(localizeSound("voice/wtf"), 255);
+            break;
+    }
+}
+
+Script 102 (void) { // On Cyber Die
+    Autosave();
+    AmbientSound("monsters/cyberdemon/death", 255);
+    SpawnSpot("Explosion", 666);
+
+    SetLineTexture(665, LINE_FRONT, TEXTURE_MIDDLE, "REAC1");
+    SetLineTexture(666, LINE_FRONT, TEXTURE_MIDDLE, "REAC2");
+    SetLineTexture(667, LINE_FRONT, TEXTURE_MIDDLE, "REAC1");
+
+    AmbientSound("teleport/tohell", 255);
+    Delay(15);
+
+    FadeRange(0, 0, 0, 0.0, 255, 128, 0, 1.0, 0.5);
+    Delay(15);
+
+    SetLineTexture(0, LINE_FRONT, TEXTURE_TOP,    "REAC2");
+    SetLineTexture(0, LINE_FRONT, TEXTURE_BOTTOM, "REAC2");
+    SetLineTexture(0, LINE_FRONT, TEXTURE_MIDDLE, "REAC2");
+
+    if(GetCVar("drrp_enable_lut_shader")) ScriptCall("ShaderControllerActor", "SetEnabled", 0, "RadialBlurShader", true);
+    if(GetCVar("drrp_enable_lut_shader")) RBShader = true;
+
+    FadeRange(255, 128, 0, 1.0, 255, 128, 0, 0.0, 0.5);
+    Radius_Quake(12, 43, 0, 10, 0);
+    FadeRange(0, 0, 0, 0.0, 255, 128, 0, 0.8, 7.9);
+    Radius_Quake(6, 35 * 8, 0, 10, 0);
+    Delay(35 * 7);
+
+    SpawnSpot("BlackHole", 666, 666);
+    SpawnSpot("BlackHole", 444, 666);
+    SetLineBlocking(343, OFF);
+    PlaySound(434, "teleport/loop", CHAN_AUTO, 1.0, true);
+    Delay(35 * 4);
+
+    AmbientSound("teleport/loop", 127);
+    Teleport(673, 0, 1);
+}
+
+script 103 (void){//Pregate
+    Radius_Quake(9, 43, 0, 10, 0);
+    AmbientSound("DSBDCLS", 127);
+    AmbientSound(localizeSound("bet/made"), 200);
+}
+
+script 104 (void){ // Kronos
+    ACS_NamedExecuteWait("window", 0, getString(11));
+    //
+    ACS_NamedExecuteWait("drpgquake", 0, 100, 8);
+    TeleportOther(ActivatorTID(), 673, 1);
+    ACS_NamedExecuteWait("drpgquake", 0, 100, 8);
+    //
+    Delay(22);
+    //
+    ACS_NamedExecuteWait("drpgquake", 0, 100, 8);
+    TeleportOther(ActivatorTID(), 12, 1);
+    Autosave();
+    ACS_NamedExecuteWait("drpgquake", 0, 100, 8);
+    //
+    AmbientSound(localizeSound("bet/destroy"), 200);
+
+    Delay(2 * SECONDS);
+
+    ACS_NamedExecuteWait("window", 0, getString(21), DLG_EVIL);
+    //
+    AmbientSound("voice/laugh", 200);
+    Thing_Remove(10);
+    Delay(50);
+    ACS_NamedExecute("transformation", 0, 10);
+    Delay(5);
+    ACS_NamedExecuteWait("drpgquake", 0, 43, 8);
+    // ThrustThing(192, 30, 1, 0); // Used to push player back in lava room
+    Thing_Remove(11);
+    SpawnSpotForced("Kronos", 555, 596, 0);
+    SetThingSpecial(596, 80, 105);
+}
+
+Script 105 (void) { // On Kronos Die
+    Thing_Remove(546); // Remove lava and fire
+    SpawnSpot("Explosion", 545);
+    ACS_NamedExecuteWait("drpgquake", 0, 100, 12);
+
+    // Remove wall
+    SetLineBlocking(545, OFF);
+    Line_SetBlocking(545, OFF, BLOCKF_PROJECTILES | BLOCKF_HITSCAN);
+    SetLineTexture(545, SIDE_FRONT, TEXTURE_MIDDLE, "");
+    SetLineTexture(54, SIDE_BACK, TEXTURE_MIDDLE, "");
+}
+
+script 332 (void) { // Lava trigger
+    if(lavacomputercounter != 2) Terminate;
+    lavacomputercounter++;
+    ACS_NamedExecuteWait("window", 0, getString(9), DLG_MARTIANS); // ( ENTER_FROM( WEST SOUTH EAST NORTH ) IF_VAR( 1 ) ) SHOW_MONOLOG_WITH_SOUND STR=9
+    Delay(10); // ( ENTER_FROM( WEST SOUTH EAST NORTH ) IF_VAR( 1 ) ) SLEEP MSEC=300
+    ACS_NamedExecuteWait("window", 0, getString(10), DLG_MARTIANS); // ( ENTER_FROM( WEST SOUTH EAST NORTH ) IF_VAR( 1 ) ) SHOW_MONOLOG_WITH_SOUND STR=10
+    SetMusic("D_EVIL");
+    FadeRange(255, 128, 0, 1.0, 0, 0, 0, 0.0, 5.0);
+    //lava
+    Radius_Quake(10, 43*2, 0, 10, 0);
+    //Floor_RaiseToHighest(8, 16);
+    Floor_RaiseByValue(8, 8, 128);
+    SetSectorDamage(8, 0, "None", 65535, 65535);
+    Sector_SetDamage(8, 0, 0);
+    ChangeFloor(8, "RROCK05");
+    Delay(35 * 4);
+
+    ACS_ExecuteAlways(3000, 0, 9, 5, 1); // Unlock the door
+}
+
+// Monster spawner
+
+const int MONSTER_COUNT = 12;
+
+str monsters[MONSTER_COUNT] = {
+    "DemonWolf",
+    "ZombieCpt",
+    "Assassin",
+    "ImpLord",
+    "Nightmare",
+    "Belphegor",
+    "Wretched",
+    "DRRPRevenant",
+    "DRRPPainElemental",
+    "Druj",
+    "Apollyon",
+    "BaronOfHell"
+};
+
+script 667 (void){
+    int rnd = random(0, MONSTER_COUNT);
+    //Print(s:monsters[rnd]);
+    SpawnSpot(monsters[rnd], 666, 0, 192);
+    SpawnSpot("TeleportFog", 666);
+    Delay(43*5);
+    Restart;
+}
+
+// Ambiences
+
+script 1000 (void) {
+    AmbientSound("ambient/drone1", 127);
+    AmbientSound("ambient/mach04", 127);
+    Delay(34*3);
+    Restart;
+}
+
+script 1001 (void) {
+    AmbientSound("alarm/alarm2", 127);
+    Delay(87);
+    Restart;
+}

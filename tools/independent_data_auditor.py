@@ -321,6 +321,18 @@ EXACT_PROVENANCE = {
     ("m4", "nasm_autoconf_macros"): ("https://github.com/netwide-assembler/nasm", "3cb6231581679a9ab1a8eeb0342375eb7002cebe", "BSD License"),
     ("m4", "libffi_racket"): ("https://github.com/racket/racket", "afbc55a2ad3d98158c1cc8207be87936e3706c5a", "present but unrecognized (see file)"),
     ("m4", "gnupg_m4"): ("https://github.com/gpg/gnupg", "9673bbc47bc006f360da6ce938c6ea682116c7e2", "GNU GPL v3.0"),
+    # 2026-12-12 (#4108): seed missing validation-SVG languages (acs, zscript) and deepen thin signals
+    # (markdown diagrams/code, pyserial/async-serial hardware, langgraph/chromadb/openai RAG, sklearn/numpy ML)
+    # using strictly permissive (MIT / BSD-3-Clause) upstream repos.
+    ("acs", "drrp"): ("https://github.com/DRRP-Team/DRRP", "fbe096a4591344cbcb9e02bb16f3498fe61c402b", "MIT License"),
+    ("acs", "doom4doom"): ("https://github.com/MajorCooke/Doom4Doom", "ee145207cec0e252eb375db2f04261e846b6fc11", "MIT License"),
+    ("acs", "metadoom"): ("https://github.com/TheKins/MetaDoom", "638444f1f6cf02b84178657d616e6d2528745c45", "BSD 3-Clause License"),
+    ("zscript", "zjson"): ("https://github.com/RicardoLuis0/ZJSON", "75f2469b57d3401c5d70ad597ba56d7ee65f7180", "MIT License"),
+    ("markdown", "mermaid_docs"): ("https://github.com/mermaid-js/mermaid", "37aed1afb1cba9288486adfc4e586b4785714bb1", "MIT License"),
+    ("python", "pyserial_transfer"): ("https://github.com/PowerBroker2/pySerialTransfer", "52f1212150b45340787a1851318560ab681ba28e", "MIT License"),
+    ("python", "async_serial"): ("https://github.com/zmitchell/async-serial", "043e7fb2c0b5577391f2baf982eb4da7887e2b58", "MIT License"),
+    ("python", "advanced_rag_langgraph"): ("https://github.com/chitralputhran/Advanced-RAG-LangGraph", "ef78a564f1f51983077b2ee18cb8e6db2992823c", "MIT License"),
+    ("python", "ramp_workflow_ml"): ("https://github.com/paris-saclay-cds/ramp-workflow", "9020b319e228619853999ec2ad1c7abaadd09a2e", "BSD 3-Clause License"),
 }
 
 # Hand-corrected matches for generically-named repo folders (e.g. "core",
