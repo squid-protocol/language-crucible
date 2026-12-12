@@ -44,6 +44,39 @@
     "note": null
   },
   {
+    "category": "acs",
+    "repo": "doom4doom",
+    "path": "data/acs/doom4doom",
+    "files": 7,
+    "url": "https://github.com/MajorCooke/Doom4Doom",
+    "commit": "ee145207cec0e252eb375db2f04261e846b6fc11",
+    "license": "MIT License",
+    "confidence": "exact",
+    "note": null
+  },
+  {
+    "category": "acs",
+    "repo": "drrp",
+    "path": "data/acs/drrp",
+    "files": 21,
+    "url": "https://github.com/DRRP-Team/DRRP",
+    "commit": "fbe096a4591344cbcb9e02bb16f3498fe61c402b",
+    "license": "MIT License",
+    "confidence": "exact",
+    "note": null
+  },
+  {
+    "category": "acs",
+    "repo": "metadoom",
+    "path": "data/acs/metadoom",
+    "files": 3,
+    "url": "https://github.com/TheKins/MetaDoom",
+    "commit": "638444f1f6cf02b84178657d616e6d2528745c45",
+    "license": "BSD 3-Clause License",
+    "confidence": "exact",
+    "note": null
+  },
+  {
     "category": "ada",
     "repo": "alire",
     "path": "data/ada/alire",
@@ -2027,6 +2060,17 @@
     "note": "gitgalaxy#4108 AI/ML signal coverage. client-go's ARCHITECTURE.md (from the kubernetes staging tree) with a ```mermaid informer-flow diagram (lit_diagrams)."
   },
   {
+    "category": "markdown",
+    "repo": "mermaid_docs",
+    "path": "data/markdown/mermaid_docs",
+    "files": 17,
+    "url": "https://github.com/mermaid-js/mermaid",
+    "commit": "37aed1afb1cba9288486adfc4e586b4785714bb1",
+    "license": "MIT License",
+    "confidence": "exact",
+    "note": null
+  },
+  {
     "category": "matlab",
     "repo": "eeglab",
     "path": "data/matlab/eeglab",
@@ -2480,6 +2524,17 @@
   },
   {
     "category": "python",
+    "repo": "advanced_rag_langgraph",
+    "path": "data/python/advanced_rag_langgraph",
+    "files": 15,
+    "url": "https://github.com/chitralputhran/Advanced-RAG-LangGraph",
+    "commit": "ef78a564f1f51983077b2ee18cb8e6db2992823c",
+    "license": "MIT License",
+    "confidence": "exact",
+    "note": null
+  },
+  {
+    "category": "python",
     "repo": "airflow",
     "path": "data/python/airflow",
     "files": 5,
@@ -2508,6 +2563,17 @@
     "url": "https://github.com/apache/airflow",
     "commit": "f391942b90f2347272c321bcdd092c7b109cdc9e",
     "license": "Apache-2.0",
+    "confidence": "exact",
+    "note": null
+  },
+  {
+    "category": "python",
+    "repo": "async_serial",
+    "path": "data/python/async_serial",
+    "files": 4,
+    "url": "https://github.com/zmitchell/async-serial",
+    "commit": "043e7fb2c0b5577391f2baf982eb4da7887e2b58",
+    "license": "MIT License",
     "confidence": "exact",
     "note": null
   },
@@ -2618,6 +2684,28 @@
     "url": "https://github.com/pypa/pip",
     "commit": "fc9550be97a09d3752b7ee77791418f17c27bb6e",
     "license": "MIT",
+    "confidence": "exact",
+    "note": null
+  },
+  {
+    "category": "python",
+    "repo": "pyserial_transfer",
+    "path": "data/python/pyserial_transfer",
+    "files": 20,
+    "url": "https://github.com/PowerBroker2/pySerialTransfer",
+    "commit": "52f1212150b45340787a1851318560ab681ba28e",
+    "license": "MIT License",
+    "confidence": "exact",
+    "note": null
+  },
+  {
+    "category": "python",
+    "repo": "ramp_workflow_ml",
+    "path": "data/python/ramp_workflow_ml",
+    "files": 17,
+    "url": "https://github.com/paris-saclay-cds/ramp-workflow",
+    "commit": "9020b319e228619853999ec2ad1c7abaadd09a2e",
+    "license": "BSD 3-Clause License",
     "confidence": "exact",
     "note": null
   },
@@ -3910,6 +3998,17 @@
     "commit": "ef64fa01d9b513add8596eec09574df8feadbd5c",
     "license": "MIT License (from pool clone's LICENSE, not found locally)",
     "confidence": "pool-reference",
+    "note": null
+  },
+  {
+    "category": "zscript",
+    "repo": "zjson",
+    "path": "data/zscript/zjson",
+    "files": 6,
+    "url": "https://github.com/RicardoLuis0/ZJSON",
+    "commit": "75f2469b57d3401c5d70ad597ba56d7ee65f7180",
+    "license": "MIT License",
+    "confidence": "exact",
     "note": null
   }
 ]

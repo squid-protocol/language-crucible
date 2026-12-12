@@ -25,8 +25,12 @@ Provenance recorded 2026-08-28 as part of the issue #4 audit (squid-protocol/lan
 | `homeassistant_ble_integrations` | 4 | https://github.com/home-assistant/core | `375bd55ae6ea27814de1eaaf7c66846c4e767dc5` | Apache-2.0 |  |
 | `micropython_usb_tls` | 4 | https://github.com/micropython/micropython | `2dc2e30d98ee225070e990586526f8e43b3c95a2` | MIT |  |
 | `pip_vendored_requests` | 2 | https://github.com/pypa/pip | `fc9550be97a09d3752b7ee77791418f17c27bb6e` | MIT |  |
+| `advanced_rag_langgraph` | 15 | https://github.com/chitralputhran/Advanced-RAG-LangGraph | `ef78a564f1f51983077b2ee18cb8e6db2992823c` | MIT License |  |
+| `async_serial` | 4 | https://github.com/zmitchell/async-serial | `043e7fb2c0b5577391f2baf982eb4da7887e2b58` | MIT License |  |
+| `pyserial_transfer` | 20 | https://github.com/PowerBroker2/pySerialTransfer | `52f1212150b45340787a1851318560ab681ba28e` | MIT License |  |
+| `ramp_workflow_ml` | 17 | https://github.com/paris-saclay-cds/ramp-workflow | `9020b319e228619853999ec2ad1c7abaadd09a2e` | BSD 3-Clause License |  |
 
-**Total: 328 files across 19 repo folder(s)** (13 exact, 6 pool-reference).
+**Total: 384 files across 23 repo folder(s)** (17 exact, 6 pool-reference).
 
 `meow_turtle` (added 2026-08-30) was briefly filed here, then moved to
 [`data/embedded_python/`](../embedded_python/SOURCES.md) — it's MicroPython

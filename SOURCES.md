@@ -35,6 +35,7 @@ This re-walks every `data/<language>/<repo>` folder, re-detects local licenses, 
 | Category | Repo folders | Files | Confidence | Status | Details |
 |---|---|---|---|---|---|
 | `abap` | 4 | 49 | 3 exact, 1 pool-reference | Audited | [`data/abap/SOURCES.md`](data/abap/SOURCES.md) |
+| `acs` | 3 | 31 | 3 exact | Audited | [`data/acs/SOURCES.md`](data/acs/SOURCES.md) |
 | `ada` | 2 | 52 | 2 content-verified | Audited | [`data/ada/SOURCES.md`](data/ada/SOURCES.md) |
 | `agc_assembly` | 3 | 36 | 2 exact, 1 content-verified | Audited | [`data/agc_assembly/SOURCES.md`](data/agc_assembly/SOURCES.md) |
 | `apex` | 2 | 21 | 1 exact, 1 pool-reference | Audited | [`data/apex/SOURCES.md`](data/apex/SOURCES.md) |
@@ -74,7 +75,7 @@ This re-walks every `data/<language>/<repo>` folder, re-detects local licenses, 
 | `lua` | 5 | 120 | 5 exact | Curated | [`data/lua/SOURCES.md`](data/lua/SOURCES.md) |
 | `m4` | 5 | 41 | 3 exact, 2 pool-reference | Audited | [`data/m4/SOURCES.md`](data/m4/SOURCES.md) |
 | `makefile` | 3 | 20 | 2 exact, 1 content-verified | Audited | [`data/makefile/SOURCES.md`](data/makefile/SOURCES.md) |
-| `markdown` | 2 | 5 | 2 exact | Audited | [`data/markdown/SOURCES.md`](data/markdown/SOURCES.md) |
+| `markdown` | 3 | 22 | 3 exact | Audited | [`data/markdown/SOURCES.md`](data/markdown/SOURCES.md) |
 | `matlab` | 3 | 33 | 2 exact, 1 pool-reference | Audited | [`data/matlab/SOURCES.md`](data/matlab/SOURCES.md) |
 | `mlir` | 1 | 4 | 1 pool-reference | Audited | [`data/mlir/SOURCES.md`](data/mlir/SOURCES.md) |
 | `nim` | 1 | 31 | 1 exact | Audited | [`data/nim/SOURCES.md`](data/nim/SOURCES.md) |
@@ -89,7 +90,7 @@ This re-walks every `data/<language>/<repo>` folder, re-detects local licenses, 
 | `powershell` | 5 | 129 | 5 exact | Curated | [`data/powershell/SOURCES.md`](data/powershell/SOURCES.md) |
 | `proto` | 1 | 4 | 1 pool-reference | Audited | [`data/proto/SOURCES.md`](data/proto/SOURCES.md) |
 | `protobuf` | 1 | 1 | 1 original | Audited | [`data/protobuf/SOURCES.md`](data/protobuf/SOURCES.md) |
-| `python` | 19 | 328 | 13 exact, 6 pool-reference | Audited | [`data/python/SOURCES.md`](data/python/SOURCES.md) |
+| `python` | 23 | 384 | 17 exact, 6 pool-reference | Audited | [`data/python/SOURCES.md`](data/python/SOURCES.md) |
 | `r` | 2 | 32 | 2 exact | Audited | [`data/r/SOURCES.md`](data/r/SOURCES.md) |
 | `rexx` | 5 | 52 | 2 exact, 3 content-verified | Audited | [`data/rexx/SOURCES.md`](data/rexx/SOURCES.md) |
 | `ruby` | 4 | 36 | 3 exact, 1 pool-reference | Audited | [`data/ruby/SOURCES.md`](data/ruby/SOURCES.md) |
@@ -110,6 +111,7 @@ This re-walks every `data/<language>/<repo>` folder, re-detects local licenses, 
 | `yacc` | 5 | 27 | 4 exact, 1 content-verified | Audited | [`data/yacc/SOURCES.md`](data/yacc/SOURCES.md) |
 | `yaml` | 7 | 51 | 6 exact, 1 pool-reference | Audited | [`data/yaml/SOURCES.md`](data/yaml/SOURCES.md) |
 | `zig` | 6 | 47 | 1 exact, 1 content-verified, 3 pool-reference, 1 unknown | Audited | [`data/zig/SOURCES.md`](data/zig/SOURCES.md) |
+| `zscript` | 1 | 6 | 1 exact | Audited | [`data/zscript/SOURCES.md`](data/zscript/SOURCES.md) |
 
 Four additional `data/` directories currently hold no content and so have no `SOURCES.md`: `blp`, `csv`, `glsl`, `pbtxt`.
 
